@@ -1,0 +1,771 @@
+<title>Không gian Đờn ca tài tử Nam Bộ</title>
+<meta name="claude:search" content="Thư viện số về Đờn ca tài tử Nam Bộ cho học sinh THCS. Gồm các trang di sản, nhạc cụ có mã QR, giai điệu, nghệ nhân, trò chơi trắc nghiệm tính điểm, câu lạc bộ và kho tư liệu có tìm kiếm. Giao diện nâu gỗ, vàng kem, đỏ trầm; dùng được trên điện thoại. Còn gọi là thư viện số di sản, website dự án khoa học kỹ thuật học sinh.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+/* Bố cục: thanh đầu trang gỗ nâu cố định, banner hai cột (chữ + nhạc cụ), các trang là hash-route trong một tệp. */
+:root{
+  --bg:#f4e9cf; --surface:#fffaf0; --fg:#2e1d12; --muted:#6a5240; --line:#d9c69c;
+  --wood:#4a2e1f; --wood2:#6b4429; --ink:#2a190f; --on-wood:#f6ecd6;
+  --red:#8a2c2a; --btn:#8a2c2a; --on-btn:#fffaf0; --brass:#a97c2f; --brass-soft:#ecd9a8;
+  --ok:#2f6b3f; --okbg:#dcebd5; --bad:#9b2a2a; --badbg:#f3d9d4; --warnbg:#f5e2b5; --warn:#6b4a0e;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a110b; --surface:#261912; --fg:#f1e5cb; --muted:#c3ad8e; --line:#4a3626;
+  --wood:#33200f; --wood2:#a8764a; --ink:#120a05; --on-wood:#f6ecd6;
+  --red:#d6726b; --btn:#a63a35; --on-btn:#fff6e6; --brass:#d3ab5c; --brass-soft:#4a3a1e;
+  --ok:#8fd39f; --okbg:#1f3a26; --bad:#f0a199; --badbg:#44201c; --warnbg:#4a3a1e; --warn:#f0d493;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a110b; --surface:#261912; --fg:#f1e5cb; --muted:#c3ad8e; --line:#4a3626;
+  --wood:#33200f; --wood2:#a8764a; --ink:#120a05; --on-wood:#f6ecd6;
+  --red:#d6726b; --btn:#a63a35; --on-btn:#fff6e6; --brass:#d3ab5c; --brass-soft:#4a3a1e;
+  --ok:#8fd39f; --okbg:#1f3a26; --bad:#f0a199; --badbg:#44201c; --warnbg:#4a3a1e; --warn:#f0d493;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--wood);z-index:30}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;text-wrap:balance;margin:0 0 .5em;color:var(--fg)}
+h1{font-size:clamp(1.9rem,5.4vw,3rem)} h2{font-size:clamp(1.45rem,3.6vw,2rem)} h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--red)} a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:8px 12px;z-index:50}
+.skip:focus{left:8px;top:8px}
+
+/* thanh đầu trang */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--wood);color:var(--on-wood);border-bottom:3px solid var(--brass)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--on-wood);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.05rem;line-height:1.2;min-width:0}
+.brand svg{flex:none;width:34px;height:34px}
+.brand span{min-width:0}
+.top nav{margin-left:auto}
+.top nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.top nav a{display:block;padding:10px 10px;color:var(--on-wood);text-decoration:none;font-size:.92rem;border-radius:4px;min-height:44px;line-height:24px}
+.top nav a:hover{background:rgba(255,255,255,.1)}
+.top nav a[aria-current="page"]{background:var(--red);color:#fff6e6}
+.menubtn{display:none;margin-left:auto;background:transparent;border:1px solid var(--brass);color:var(--on-wood);min-width:48px;min-height:44px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;padding:0 12px}
+.searchlink{color:var(--on-wood);min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:4px}
+.searchlink:hover{background:rgba(255,255,255,.1)}
+@media (max-width:1020px){
+  .menubtn{display:block}
+  .top nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--wood);border-bottom:3px solid var(--brass);display:none;max-height:calc(100vh - 70px);overflow-y:auto}
+  .top nav.open{display:block}
+  .top nav ul{flex-direction:column;padding:8px max(16px,env(safe-area-inset-left,0px)) 12px}
+  .top nav a{padding:12px 10px;font-size:1.05rem}
+  .top .wrap{position:relative}
+}
+
+/* nút & thẻ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:5px;border:2px solid var(--btn);background:var(--btn);color:var(--on-btn);font:600 1rem var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.grid>*{min-width:0}
+section.band{padding-block:48px}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.eyebrow{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 .5em}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;line-height:1.4}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.check{background:var(--warnbg);color:var(--warn)}
+.badge.demo{background:var(--badbg);color:var(--bad)}
+.badge.type{background:var(--brass-soft);color:var(--fg)}
+.pagehead{padding-block:36px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.pagehead>div{min-width:0;flex:1 1 360px}
+.crumb{font-size:.9rem;margin:0 0 8px}
+
+/* banner */
+.hero{background:linear-gradient(160deg,var(--wood) 0%,#2b180d 100%);color:var(--on-wood)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-block:56px}
+.hero .wrap>*{min-width:0}
+.hero h1{color:var(--on-wood)}
+.hero .slogan{font-family:var(--serif);font-size:1.25rem;color:var(--brass-soft);margin-bottom:.6em}
+.hero p{color:#eadfc6}
+.hero .eyebrow{color:#e4c27a}
+.searchbox{display:flex;gap:8px;margin-top:20px;max-width:560px}
+.searchbox input{flex:1;min-width:0;min-height:50px;padding:0 14px;border-radius:5px;border:2px solid var(--brass);background:#fffaf0;color:#2e1d12;font:1rem var(--sans)}
+.stage{background:rgba(255,250,240,.07);border:1px solid rgba(233,200,130,.35);border-radius:6px;padding:18px}
+.stage .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stage .art{max-height:190px}
+.stage figcaption{font-size:.82rem;color:#d9c9a5;margin-top:10px;text-align:center}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:36px}}
+
+/* hình nhạc cụ */
+.art{width:100%;height:auto;display:block}
+.art .fw{fill:var(--wood2)} .art .fd{fill:var(--ink)} .art .fr{fill:var(--red)} .art .fb{fill:var(--brass)}
+.art .sk{stroke:#f6ecd6;stroke-width:1.2;fill:none} .art .sb{stroke:var(--brass);stroke-width:3;fill:none;stroke-linecap:round}
+.stage .art .fw{fill:#a8764a}
+.arttile{background:var(--brass-soft);border-radius:6px;padding:10px}
+.arttile .art{max-height:150px}
+
+/* danh mục */
+.cat{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.cat:hover{border-color:var(--red)}
+.cat h3{margin:0;color:var(--red)}
+.cat p{margin:0;font-size:.95rem;color:var(--muted)}
+.cat .ico{width:44px;height:44px;color:var(--brass)}
+
+/* bài viết, hộp thông tin, dòng thời gian */
+.article{display:grid;gap:12px}
+.article h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.src{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:8px 0 0}
+.info{background:var(--brass-soft);border-left:5px solid var(--brass);padding:16px 18px;border-radius:0 6px 6px 0}
+.info ul{margin:.4em 0 0;padding-left:1.2em}
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--brass)}
+.timeline li{position:relative;padding:0 0 22px 18px}
+.timeline li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.timeline b{font-family:var(--serif);font-size:1.1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two>*{min-width:0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+dl.spec{margin:0;display:grid;gap:14px}
+dl.spec dt{font-weight:600;color:var(--red);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+dl.spec dd{margin:2px 0 0}
+
+/* nhạc cụ */
+.icard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--fg)}
+.icard:hover{border-color:var(--red)}
+.icard h3{margin:0}
+.icard small{color:var(--muted)}
+.qrbox{background:#fff;padding:8px;width:min(100%,180px);border-radius:4px}
+.qrbox svg{width:100%;height:auto;display:block}
+.qrnote{font-size:.85rem;color:var(--muted)}
+
+/* trình phát */
+.media{display:grid;gap:10px}
+.media audio,.media video{width:100%}
+.dropnote{background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:5px;font-size:.9rem}
+label.file{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px dashed var(--brass);border-radius:5px;cursor:pointer;font-weight:500}
+
+/* biểu mẫu */
+form .f{display:grid;gap:6px;margin-bottom:14px}
+label{font-weight:500}
+input[type=text],input[type=search],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);font:1rem var(--sans)}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--red)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.filters>*{min-width:0}
+@media (max-width:700px){.filters{grid-template-columns:1fr}}
+.out{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--brass);border-radius:5px;padding:12px;font-size:.92rem}
+
+/* trò chơi */
+.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.mode{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;width:100%}
+.mode:hover{border-color:var(--red)}
+.mode h3{margin:0;color:var(--red)}
+.mode p{margin:0;font-size:.93rem;color:var(--muted)}
+.mode .best{font-size:.82rem;color:var(--ok);font-weight:600}
+.qwrap{max-width:760px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:8px}
+progress{width:100%;height:10px;accent-color:var(--red);margin-bottom:18px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{min-height:52px;text-align:left;padding:10px 16px;border:2px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:1rem var(--sans);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--brass)}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.feed{padding:12px 14px;border-radius:5px;margin-bottom:14px}
+.feed.right{background:var(--okbg);color:var(--ok)} .feed.wrong{background:var(--badbg);color:var(--bad)}
+.qpic{width:min(100%,220px);margin:8px auto}
+.score{font-family:var(--serif);font-size:3rem;color:var(--red);margin:0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.match>*{min-width:0}
+.match .names{display:grid;gap:10px;align-content:start}
+.match .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--brass-soft);border:2px solid transparent;border-radius:6px;padding:8px;cursor:pointer;font:inherit;color:var(--fg)}
+.tile .art{max-height:110px}
+.tile.done,.opt.done{opacity:.55;border-color:var(--ok)}
+.tile.shake{border-color:var(--bad)}
+.opt.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+@media (max-width:520px){.match{grid-template-columns:1fr}}
+.review{margin:0;padding-left:1.2em}
+.review li{margin-bottom:.6em}
+
+/* kết quả tìm kiếm / kho */
+.res{display:grid;gap:12px}
+.res .card{display:grid;gap:6px}
+.res h3{margin:0}
+.res a.t{text-decoration:none}
+mark{background:var(--brass-soft);color:inherit;padding:0 2px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tbl{border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;min-width:480px}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+footer{background:var(--wood);color:var(--on-wood);margin-top:48px;border-top:3px solid var(--brass)}
+footer .wrap{padding-block:36px;display:grid;gap:24px;grid-template-columns:1.3fr 1fr 1fr}
+footer .wrap>*{min-width:0}
+footer h3{color:var(--brass-soft);font-size:1.05rem}
+footer a{color:#f1d9a0}
+footer p,footer li{font-size:.92rem;color:#e4d6b6}
+footer ul{margin:0;padding-left:1.1em}
+@media (max-width:820px){footer .wrap{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#f6ecd6;padding:10px 18px;border-radius:99px;z-index:60;font-size:.95rem;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<a class="skip" href="#noidung" data-skip>Bỏ qua điều hướng</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#trang-chu" aria-label="Không gian Đờn ca tài tử Nam Bộ – Trang chủ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#a97c2f"/><circle cx="20" cy="25" r="9" fill="#4a2e1f"/><rect x="19" y="4" width="2.4" height="16" fill="#f6ecd6"/><circle cx="20" cy="25" r="2.6" fill="#a97c2f"/></svg>
+      <span>Không gian Đờn ca<br>tài tử Nam Bộ</span>
+    </a>
+    <nav id="nav" aria-label="Điều hướng chính"><ul id="navlist"></ul></nav>
+    <a class="searchlink" href="#tim-kiem" aria-label="Tìm kiếm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="noidung" tabindex="-1"><div id="app"></div></main>
+<footer id="foot"></footer>
+
+<script type="application/json" id="data">
+{
+ "instruments":[
+  {"id":"kim","ten":"Đàn kìm","khac":"đàn nguyệt","loai":"Đàn dây gảy","unesco":true,
+   "cautao":"Thùng đàn tròn như mặt trăng, cần đàn dài có phím cao, thường có hai dây.",
+   "vaitro":"Thường được nhắc đến là nhạc cụ giữ nền nhịp và dẫn dắt bản đàn trong dàn nhạc tài tử.",
+   "amthanh":"Tiếng trong, gọn, vang ngắn.","audio":""},
+  {"id":"tranh","ten":"Đàn tranh","khac":"","loai":"Đàn dây gảy","unesco":true,
+   "cautao":"Thùng đàn dài, nhiều dây căng song song. Hồ sơ UNESCO ghi nhận đàn tranh mười sáu dây.",
+   "vaitro":"Rải nốt, tô điểm và làm phong phú giai điệu.",
+   "amthanh":"Tiếng sáng, trong, ngân dài hơn đàn kìm.","audio":""},
+  {"id":"co","ten":"Đàn cò","khac":"đàn nhị","loai":"Đàn dây kéo","unesco":true,
+   "cautao":"Thùng đàn nhỏ, hai dây, kéo bằng vĩ.",
+   "vaitro":"Tiếng đàn gần với giọng người hát, thể hiện nhiều luyến láy.",
+   "amthanh":"Tiếng mềm, da diết.","audio":""},
+  {"id":"bau","ten":"Đàn bầu","khac":"đàn độc huyền","loai":"Đàn một dây","unesco":true,
+   "cautao":"Chỉ có một dây (độc huyền). Hồ sơ UNESCO gọi là monochord.",
+   "vaitro":"Cần bổ sung từ tài liệu của dự án.",
+   "amthanh":"Tiếng ngân, uốn lượn.","audio":""},
+  {"id":"guitar","ten":"Đàn guitar phím lõm","khac":"ghi-ta phím lõm","loai":"Đàn dây gảy","unesco":false,
+   "cautao":"Là đàn guitar được khoét lõm phần phím để người chơi nhấn, luyến láy theo lối đờn Nam Bộ.",
+   "vaitro":"Đệm và độc tấu. Cần đối chiếu nguồn về vai trò trong dàn nhạc.",
+   "amthanh":"Tiếng ấm, ngân dài.","audio":""},
+  {"id":"tyba","ten":"Đàn tỳ bà","khac":"","loai":"Đàn dây gảy","unesco":true,
+   "cautao":"Thùng đàn hình quả lê (hồ sơ UNESCO mô tả là pear-shaped lute).",
+   "vaitro":"Cần bổ sung từ tài liệu của dự án.",
+   "amthanh":"Cần bổ sung.","audio":""},
+  {"id":"sao","ten":"Sáo trúc","khac":"","loai":"Nhạc cụ hơi","unesco":true,
+   "cautao":"Ống tre, trúc có các lỗ bấm. Hồ sơ UNESCO ghi nhận sáo tre (bamboo flute).",
+   "vaitro":"Cần bổ sung từ tài liệu của dự án.",
+   "amthanh":"Tiếng thanh, cao.","audio":""},
+  {"id":"go","ten":"Bộ gõ","khac":"thường nhắc đến song lang","loai":"Nhạc cụ gõ","unesco":true,
+   "cautao":"Hồ sơ UNESCO ghi nhận bộ gõ trong dàn nhạc. Cần đối chiếu nguồn về từng loại, ví dụ song lang.",
+   "vaitro":"Giữ nhịp. Cần đối chiếu nguồn.",
+   "amthanh":"Tiếng gõ khô, dứt khoát.","audio":""}
+ ],
+ "articles":[
+  {"id":"khainiem","title":"Khái niệm","badge":"ok","text":["Đờn ca tài tử là loại hình âm nhạc và ca hát có cả cội nguồn bác học lẫn dân gian, phổ biến ở Nam Bộ, tập trung ở đồng bằng sông Cửu Long.","Người chơi vừa đờn (chơi nhạc cụ) vừa ca. Loại hình này được biểu diễn trong lễ hội, đám giỗ và các dịp vui của cộng đồng."],"source":"UNESCO, hồ sơ Art of Đờn ca tài tử music and song in southern Viet Nam."},
+  {"id":"nguongoc","title":"Nguồn gốc và quá trình hình thành","badge":"check","text":["Nhiều tài liệu cho rằng Đờn ca tài tử hình thành và phát triển từ khoảng cuối thế kỷ XIX ở Nam Bộ. Hồ sơ UNESCO không nêu mốc thời gian cụ thể.","Dự án cần đối chiếu mốc hình thành, các nhân vật và địa danh với tài liệu của cơ quan văn hóa trước khi đưa vào bài chính thức."],"source":"Cần bổ sung: tài liệu của Cục Di sản văn hóa, Sở Văn hóa tỉnh, sách nghiên cứu có thông tin xuất bản."},
+  {"id":"dacdiem","title":"Đặc điểm nghệ thuật","badge":"ok","text":["Theo hồ sơ UNESCO, kho tàng của Đờn ca tài tử gồm 20 bài bản tổ và 72 bài cổ nhạc.","Nghệ thuật này được truyền dạy bằng miệng từ thầy sang trò. Người học cần ít nhất ba năm để nắm kỹ thuật cơ bản của nhạc cụ.","Các nhạc cụ được hồ sơ ghi nhận gồm đàn kìm, đàn cò, đàn tranh, đàn tỳ bà, đàn bầu, sáo trúc và bộ gõ."],"source":"UNESCO, hồ sơ 00733 và quyết định 8.COM 8.31."},
+  {"id":"khonggian","title":"Không gian sinh hoạt và biểu diễn","badge":"check","text":["Theo UNESCO, Đờn ca tài tử xuất hiện trong lễ hội, đám giỗ và các dịp vui. Hình thức sinh hoạt tại nhà hoặc trong vườn cần được xác nhận qua phỏng vấn nghệ nhân.","Học sinh có thể ghi lại nơi sinh hoạt ở địa phương mình bằng ảnh và lời kể, có sự đồng ý của người được ghi hình."],"source":"UNESCO (phần lễ hội, đám giỗ). Phần còn lại: cần bổ sung từ phỏng vấn."},
+  {"id":"giatri","title":"Giá trị văn hóa","badge":"check","text":["Đờn ca tài tử gắn với đời sống tinh thần của người dân Nam Bộ: cùng nhau chơi nhạc, ca hát và giữ nếp sinh hoạt của cộng đồng.","Đây là nhận định tổng quát của dự án. Cần dẫn thêm nguồn tham khảo trước khi dùng như kết luận nghiên cứu."],"source":"Cần bổ sung nguồn."}
+ ],
+ "melodies":[
+  {"id":"m-unesco","title":"Video giới thiệu của UNESCO","type":"video","desc":"Video giới thiệu nghệ thuật Đờn ca tài tử trên trang Di sản văn hóa phi vật thể của UNESCO. Mở ở trang gốc để xem.","source":"UNESCO","performer":"Theo thông tin trên trang gốc","src":"","link":"https://ich.unesco.org/en/video/18801","status":"ok"},
+  {"id":"m-vongco","title":"Vọng cổ","type":"audio","desc":"Tên bài thường được nhắc đến khi nói về nhạc tài tử và cải lương. Một số tài liệu cho rằng bài bắt nguồn từ bản Dạ cổ hoài lang (1919) của Cao Văn Lầu. Cần đối chiếu nguồn trước khi dùng.","source":"Chưa có bản ghi âm được phép sử dụng","performer":"Chưa xác định","src":"","link":"","status":"demo"},
+  {"id":"m-luuthuy","title":"Lưu thủy","type":"audio","desc":"Tên bài bản được nhiều tài liệu nhắc đến. Mô tả âm nhạc cần bổ sung từ nguồn xác thực.","source":"Chưa có bản ghi âm được phép sử dụng","performer":"Chưa xác định","src":"","link":"","status":"demo"},
+  {"id":"m-phuluc","title":"Phú lục","type":"audio","desc":"Tên bài bản được nhiều tài liệu nhắc đến. Mô tả âm nhạc cần bổ sung từ nguồn xác thực.","source":"Chưa có bản ghi âm được phép sử dụng","performer":"Chưa xác định","src":"","link":"","status":"demo"},
+  {"id":"m-binhban","title":"Bình bán","type":"audio","desc":"Tên bài bản được nhiều tài liệu nhắc đến. Mô tả âm nhạc cần bổ sung từ nguồn xác thực.","source":"Chưa có bản ghi âm được phép sử dụng","performer":"Chưa xác định","src":"","link":"","status":"demo"}
+ ],
+ "artists":[
+  {"id":"a-mau","name":"Nghệ nhân (chưa có thông tin)","gist":"Trang mẫu cho bài giới thiệu nghệ nhân. Chưa có họ tên, tiểu sử hay hình ảnh thật.","fields":[["Họ tên và thông tin đã xác minh","Chờ bổ sung sau khi phỏng vấn và xác nhận với nghệ nhân"],["Quá trình gắn bó với nghệ thuật","Chờ bổ sung"],["Đóng góp nổi bật","Chờ bổ sung"],["Video phỏng vấn hoặc biểu diễn","Chờ bổ sung, cần có văn bản đồng ý của nghệ nhân"],["Chia sẻ dành cho thế hệ trẻ","Chờ bổ sung"]],"status":"demo"}
+ ],
+ "resources":[
+  {"id":"r1","title":"Hồ sơ UNESCO: Art of Đờn ca tài tử music and song in southern Viet Nam","type":"Liên kết tham khảo","topic":"Di sản","desc":"Trang chính thức về hạng mục này trong Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại, ghi danh năm 2013.","source":"UNESCO","link":"https://ich.unesco.org/en/RL/art-of-don-ca-tai-tu-music-and-song-in-south-viet-nam-00733","status":"ok"},
+  {"id":"r2","title":"Quyết định 8.COM 8.31 của Ủy ban Liên chính phủ","type":"Liên kết tham khảo","topic":"Di sản","desc":"Quyết định ghi danh hạng mục vào Danh sách đại diện.","source":"UNESCO","link":"https://ich.unesco.org/en/decisions/8.COM/8.31","status":"ok"},
+  {"id":"r3","title":"Tin của UNESCO ngày 5 tháng 12 năm 2013","type":"Liên kết tham khảo","topic":"Di sản","desc":"Thông báo mười một hạng mục mới được ghi danh trong phiên họp.","source":"UNESCO","link":"https://ich.unesco.org/en/news/eleven-new-inscriptions-on-the-representative-list-00073","status":"ok"},
+  {"id":"r4","title":"Video giới thiệu của UNESCO","type":"Video","topic":"Giai điệu","desc":"Video trên trang UNESCO. Mở ở trang gốc để xem, dự án không tải lại tệp video.","source":"UNESCO","link":"https://ich.unesco.org/en/video/18801","status":"ok"},
+  {"id":"r5","title":"Sản phẩm tìm hiểu của học sinh (mẫu)","type":"Tư liệu học sinh","topic":"Câu lạc bộ","desc":"Chỗ dành cho bài thuyết trình, poster hoặc video do học sinh thực hiện sau khi được giáo viên duyệt.","source":"Chưa có","link":"","status":"demo"},
+  {"id":"r6","title":"Bản ghi âm phỏng vấn nghệ nhân (mẫu)","type":"Bản ghi âm","topic":"Nghệ nhân","desc":"Chỗ dành cho bản ghi âm do dự án thu thập, có văn bản đồng ý của người được phỏng vấn.","source":"Chưa có","link":"","status":"demo"}
+ ],
+ "quiz":{
+  "mcq":[
+   {"q":"UNESCO ghi danh Đờn ca tài tử Nam Bộ vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại vào năm nào?","o":["2009","2011","2013","2015"],"a":2,"why":"Hạng mục được ghi danh năm 2013, tại phiên họp 8.COM của Ủy ban Liên chính phủ."},
+   {"q":"Đờn ca tài tử tập trung chủ yếu ở vùng nào của Việt Nam?","o":["Đồng bằng sông Hồng","Miền Trung","Tây Bắc","Nam Bộ, nhất là đồng bằng sông Cửu Long"],"a":3,"why":"Hồ sơ UNESCO ghi nhận đây là nghệ thuật ở miền Nam Việt Nam, tập trung ở đồng bằng sông Cửu Long."},
+   {"q":"Theo hồ sơ UNESCO, Đờn ca tài tử có bao nhiêu bài bản tổ?","o":["10","20","36","72"],"a":1,"why":"Hồ sơ nêu 20 bài bản tổ và 72 bài cổ nhạc."},
+   {"q":"Đàn bầu có mấy dây?","o":["Một dây","Hai dây","Bốn dây","Mười sáu dây"],"a":0,"why":"Đàn bầu còn gọi là đàn độc huyền, chỉ có một dây."},
+   {"q":"Đàn tranh trong hồ sơ UNESCO là loại đàn tranh bao nhiêu dây?","o":["Mười hai dây","Mười sáu dây","Hai mươi mốt dây","Hai mươi lăm dây"],"a":1,"why":"Hồ sơ UNESCO ghi nhận đàn tranh mười sáu dây."},
+   {"q":"Đờn ca tài tử được truyền dạy chủ yếu bằng cách nào?","o":["Học qua sách bản nhạc in sẵn","Truyền miệng từ thầy sang trò","Học qua truyền hình","Học qua thi tuyển nhạc viện"],"a":1,"why":"Hồ sơ UNESCO nêu rõ nghệ thuật này được truyền dạy bằng miệng từ thầy sang trò."},
+   {"q":"Đàn cò được chơi bằng cách nào?","o":["Gảy bằng móng","Gõ bằng dùi","Kéo bằng vĩ","Thổi bằng hơi"],"a":2,"why":"Đàn cò là đàn dây kéo, có hai dây."},
+   {"q":"Nhạc cụ nào sau đây làm từ ống tre, trúc?","o":["Đàn kìm","Sáo trúc","Đàn tranh","Đàn tỳ bà"],"a":1,"why":"Sáo trúc là nhạc cụ hơi làm từ ống tre, trúc."},
+   {"q":"Theo UNESCO, Đờn ca tài tử thường được biểu diễn vào dịp nào?","o":["Lễ hội, đám giỗ và các dịp vui","Chỉ trong cung đình","Chỉ trên sân khấu truyền hình","Chỉ ở nước ngoài"],"a":0,"why":"Hồ sơ nêu lễ hội, đám giỗ và các dịp vui."},
+   {"q":"Đàn kìm còn có tên gọi khác là gì?","o":["Đàn nhị","Đàn nguyệt","Đàn độc huyền","Đàn tranh"],"a":1,"why":"Đàn kìm còn gọi là đàn nguyệt vì thùng đàn tròn như mặt trăng."}
+  ],
+  "tf":[
+   {"q":"Đàn bầu có bảy dây.","a":false,"why":"Đàn bầu chỉ có một dây."},
+   {"q":"Đờn ca tài tử được UNESCO ghi danh năm 2013.","a":true,"why":"Đúng, tại phiên họp 8.COM ngày 5 tháng 12 năm 2013."},
+   {"q":"Đờn ca tài tử chỉ được biểu diễn trong cung đình.","a":false,"why":"UNESCO nêu loại hình này xuất hiện trong lễ hội, đám giỗ và các dịp vui của cộng đồng."},
+   {"q":"Đàn cò có hai dây.","a":true,"why":"Đúng, đàn cò có hai dây và được kéo bằng vĩ."},
+   {"q":"Đờn ca tài tử chủ yếu được truyền dạy bằng cách truyền miệng, từ thầy sang trò.","a":true,"why":"Đúng, theo hồ sơ UNESCO."},
+   {"q":"Bộ gõ không có trong danh sách nhạc cụ được UNESCO ghi nhận.","a":false,"why":"Hồ sơ UNESCO có ghi nhận bộ gõ."}
+  ]
+ },
+ "club":{
+  "purpose":"Chờ bổ sung: mục đích thành lập câu lạc bộ theo quyết định của nhà trường.",
+  "content":["Làm quen với các nhạc cụ qua hình ảnh và âm thanh được phép sử dụng.","Tìm hiểu bài bản và lời ca với sự hướng dẫn của giáo viên.","Giao lưu với nghệ nhân khi có sự đồng ý của nghệ nhân và nhà trường."],
+  "schedule":[["Sinh hoạt định kỳ","Chờ bổ sung ngày, giờ, địa điểm"],["Giao lưu nghệ nhân","Chờ bổ sung"],["Trưng bày sản phẩm","Chờ bổ sung"]]
+ }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var norm = function(s){return String(s||'').replace(/đ/g,'d').replace(/Đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+var shuffle = function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+var ls = {
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+var state = {q:'', libQ:'', libType:'', libTopic:''};
+
+/* ---------- hình vẽ nhạc cụ (minh họa tự vẽ) ---------- */
+var ART = {
+  kim:'<circle class="fw" cx="60" cy="114" r="34"/><circle class="fd" cx="60" cy="114" r="9"/><rect class="fb" x="56" y="14" width="8" height="74"/><rect class="fr" x="50" y="4" width="20" height="14" rx="3"/><line class="sk" x1="58" y1="20" x2="58" y2="136"/><line class="sk" x1="62" y1="20" x2="62" y2="136"/>',
+  tranh:(function(){var s='<polygon class="fw" points="8,64 112,48 112,104 8,120"/><polygon class="fr" points="8,64 112,48 112,55 8,71"/><g class="sk">';for(var i=0;i<9;i++){s+='<line x1="14" y1="'+(76+i*4.2)+'" x2="108" y2="'+(60+i*4.2)+'"/>'}return s+'</g>'})(),
+  co:'<ellipse class="fw" cx="60" cy="128" rx="15" ry="18"/><rect class="fb" x="58" y="16" width="4" height="100"/><rect class="fr" x="54" y="6" width="12" height="12" rx="3"/><line class="sk" x1="59" y1="18" x2="59" y2="130"/><line class="sk" x1="61" y1="18" x2="61" y2="130"/><path class="sb" d="M98 30 Q106 92 94 150"/>',
+  bau:'<polygon class="fw" points="12,100 112,84 112,100 12,118"/><circle class="fb" cx="18" cy="112" r="11"/><path class="sb" d="M98 88 Q104 40 80 16"/><line class="sk" x1="18" y1="106" x2="108" y2="92"/>',
+  guitar:'<circle class="fw" cx="60" cy="120" r="27"/><circle class="fw" cx="60" cy="86" r="19"/><rect class="fb" x="56" y="10" width="8" height="76"/><rect class="fr" x="52" y="3" width="16" height="12" rx="3"/><circle class="fd" cx="60" cy="118" r="8"/><g class="sk"><line x1="56" y1="26" x2="64" y2="26"/><line x1="56" y1="38" x2="64" y2="38"/><line x1="56" y1="50" x2="64" y2="50"/><line x1="56" y1="62" x2="64" y2="62"/></g>',
+  tyba:'<ellipse class="fw" cx="60" cy="114" rx="26" ry="36"/><rect class="fb" x="57" y="14" width="6" height="68"/><path class="sb" d="M60 14 L74 5"/><line class="sk" x1="57" y1="86" x2="57" y2="140"/><line class="sk" x1="63" y1="86" x2="63" y2="140"/>',
+  sao:'<rect class="fb" x="6" y="74" width="108" height="12" rx="6"/><circle class="fd" cx="22" cy="80" r="2.8"/><circle class="fd" cx="48" cy="80" r="2.6"/><circle class="fd" cx="62" cy="80" r="2.6"/><circle class="fd" cx="76" cy="80" r="2.6"/><circle class="fd" cx="90" cy="80" r="2.6"/>',
+  go:'<rect class="fw" x="22" y="92" width="28" height="48" rx="4" transform="rotate(-16 36 116)"/><rect class="fw" x="70" y="92" width="28" height="48" rx="4" transform="rotate(16 84 116)"/><circle class="fr" cx="60" cy="48" r="22"/><circle class="fd" cx="60" cy="48" r="6"/>'
+};
+function art(id,label){return '<svg class="art" viewBox="0 0 120 160" role="img" aria-label="'+esc(label||('Hình vẽ minh họa '+id))+'">'+(ART[id]||'')+'</svg>'}
+function inst(id){return D.instruments.filter(function(x){return x.id===id})[0]}
+
+/* ---------- dữ liệu hợp nhất (gốc + bản thêm từ khu quản lý) ---------- */
+function extra(){var e=ls.get('dctt.extra',{resources:[]});if(!e.resources)e.resources=[];return e}
+function allResources(){return D.resources.concat(extra().resources)}
+
+/* ---------- tiện ích giao diện ---------- */
+function toast(msg){var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2400)}
+function copyText(text,okMsg){
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?okMsg:'Không sao chép được. Hãy chọn và sao chép thủ công.')}
+  try{navigator.clipboard.writeText(text).then(function(){toast(okMsg)},fallback)}catch(e){fallback()}
+}
+function qrSvg(url){
+  try{if(typeof qrcode==='undefined')return '';var q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}
+}
+function baseUrl(){return location.href.split('#')[0]}
+function badge(kind){
+  if(kind==='ok')return '<span class="badge ok">Đã đối chiếu với UNESCO</span>';
+  if(kind==='check')return '<span class="badge check">Cần đối chiếu nguồn</span>';
+  return '<span class="badge demo">Nội dung minh họa – cần bổ sung tư liệu xác thực</span>';
+}
+function pagehead(title,lead,crumb){
+  return '<div class="wrap pagehead"><div>'+(crumb?'<p class="crumb">'+crumb+'</p>':'')+'<h1>'+esc(title)+'</h1><p>'+esc(lead)+'</p></div><button class="btn ghost sm" data-act="share" type="button">Chia sẻ trang này</button></div>';
+}
+function mediaBlock(m){
+  var h='<div class="media">';
+  if(m.src){h+=(m.type==='video'?'<video controls preload="none" src="'+esc(m.src)+'"></video>':'<audio controls preload="none" src="'+esc(m.src)+'"></audio>')}
+  else{
+    h+='<div class="dropnote">Chưa có tệp '+(m.type==='video'?'video':'âm thanh')+' được phép sử dụng cho mục này.</div>';
+    h+='<label class="file">Nghe thử từ tệp trên máy<input type="file" accept="'+(m.type==='video'?'video/*':'audio/*')+'" data-act="localfile" data-kind="'+esc(m.type)+'" hidden></label><div class="localplayer"></div>';
+  }
+  if(m.link)h+='<a class="btn ghost sm" href="'+esc(m.link)+'" target="_blank" rel="noopener noreferrer">Mở ở trang gốc</a>';
+  return h+'</div>';
+}
+
+/* ---------- các trang ---------- */
+var NAV=[['trang-chu','Trang chủ'],['di-san','Di sản'],['nhac-cu','Nhạc cụ'],['giai-dieu','Giai điệu'],['nghe-nhan','Nghệ nhân'],['hoc-choi','Học mà chơi'],['cau-lac-bo','Câu lạc bộ'],['kho-tu-lieu','Kho tư liệu']];
+
+function pHome(){
+  var cats=[['di-san','Tìm hiểu di sản','Khái niệm, đặc điểm nghệ thuật và việc UNESCO ghi danh năm 2013.','M12 3l8 4v5c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V7z'],
+   ['nhac-cu','Thế giới nhạc cụ','Tám nhạc cụ, mỗi nhạc cụ có thẻ thông tin và mã QR.','M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-2a3 3 0 11-6 0 3 3 0 016 0z'],
+   ['giai-dieu','Giai điệu tài tử','Bài bản, video và âm thanh kèm nguồn cung cấp.','M3 12h3l2-6 4 12 3-9 2 3h4'],
+   ['nghe-nhan','Gặp gỡ nghệ nhân','Bài giới thiệu dựa trên phỏng vấn do dự án thu thập.','M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9c0-4 3.6-6 8-6s8 2 8 6'],
+   ['hoc-choi','Học mà chơi','Sáu trò chơi có tính điểm, chơi tốt trên điện thoại.','M5 8h14a3 3 0 013 3v3a3 3 0 01-3 3h-2l-2-2H9l-2 2H5a3 3 0 01-3-3v-3a3 3 0 013-3zM8 11v3M6.5 12.5h3'],
+   ['cau-lac-bo','Câu lạc bộ','Hoạt động của câu lạc bộ học sinh và cách đăng ký.','M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm11 10v-2a4 4 0 00-3-3.9'],
+   ['kho-tu-lieu','Kho tư liệu','Tìm theo từ khóa, lọc theo chủ đề và loại tư liệu.','M4 5h16v4H4zM6 9v10h12V9M10 13h4']];
+  var feat=D.articles.slice(0,3);
+  var h='<section class="hero"><div class="wrap"><div>'+
+   '<p class="eyebrow">Dự án nghiên cứu khoa học kỹ thuật học sinh THCS</p>'+
+   '<h1>Không gian Đờn ca tài tử Nam Bộ</h1><p class="slogan">Lưu giữ giá trị – Kết nối thế hệ trẻ</p>'+
+   '<p>Thư viện số giúp học sinh khám phá di sản, cảm nhận giai điệu và gìn giữ văn hóa Việt Nam. Mọi bài viết đều ghi nguồn và cho biết thông tin nào đã được đối chiếu.</p>'+
+   '<form class="searchbox" data-form="hero-search" role="search"><label for="hq" style="position:absolute;left:-999px">Tìm kiếm</label><input id="hq" type="search" placeholder="Tìm: đàn kìm, UNESCO, bài bản..." autocomplete="off"><button class="btn" type="submit">Tìm kiếm</button></form>'+
+   '</div><figure class="stage" style="margin:0"><div class="row">'+art('kim','Hình vẽ minh họa đàn kìm')+art('tranh','Hình vẽ minh họa đàn tranh')+art('co','Hình vẽ minh họa đàn cò')+'</div><figcaption>Hình vẽ minh họa. Chỗ dành cho ảnh nghệ nhân biểu diễn có sự đồng ý của người được chụp.</figcaption></figure></div></section>';
+  h+='<section class="band"><div class="wrap"><p class="eyebrow">Khám phá</p><h2>Bảy chuyên mục chính</h2><div class="grid">'+
+   cats.map(function(c){return '<a class="card cat" href="#'+c[0]+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+c[3]+'"/></svg><h3>'+c[1]+'</h3><p>'+c[2]+'</p></a>'}).join('')+'</div></div></section>';
+  h+='<section class="band alt"><div class="wrap"><p class="eyebrow">Nổi bật</p><h2>Bài viết và video</h2><div class="grid">'+
+   feat.map(function(a){return '<a class="card cat" href="#di-san"><div>'+badge(a.badge)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.text[0])+'</p></a>'}).join('')+
+   '<div class="card cat"><div><span class="badge type">Video</span></div><h3>Video giới thiệu của UNESCO</h3><p>Xem tại trang gốc của UNESCO. Video của UNESCO không được tải lại vào website này.</p><a class="btn ghost sm" style="align-self:flex-start" href="https://ich.unesco.org/en/video/18801" target="_blank" rel="noopener noreferrer">Mở video</a></div></div></div></section>';
+  h+='<section class="band"><div class="wrap two"><div><p class="eyebrow">Câu lạc bộ học sinh</p><h2>Cùng nhau gìn giữ tiếng đờn</h2><p>Câu lạc bộ là nơi học sinh làm quen với nhạc cụ, tìm hiểu bài bản và giao lưu với nghệ nhân. Xem lịch sinh hoạt và cách đăng ký ở trang Câu lạc bộ.</p><a class="btn" href="#cau-lac-bo">Xem câu lạc bộ</a></div><div class="info"><b>Về nội dung trên website</b><ul><li>Nhãn xanh: đã đối chiếu với hồ sơ UNESCO.</li><li>Nhãn vàng: cần đối chiếu thêm nguồn.</li><li>Nhãn đỏ: nội dung minh họa, chờ tư liệu xác thực.</li></ul></div></div></section>';
+  return h;
+}
+
+function pHeritage(){
+  var h=pagehead('Tìm hiểu di sản','Kiến thức về Đờn ca tài tử Nam Bộ, trình bày bằng bài viết ngắn, hộp thông tin và dòng thời gian.');
+  h+='<div class="wrap" style="padding-bottom:24px"><div class="two"><div class="article">'+
+   D.articles.map(function(a){return '<article class="card"><h3>'+esc(a.title)+' '+badge(a.badge)+'</h3>'+a.text.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<p class="src"><b>Nguồn:</b> '+esc(a.source)+'</p></article>'}).join('')+
+   '</div><div style="display:grid;gap:20px;align-content:start">'+
+   '<div class="info"><b>Con số từ hồ sơ UNESCO</b><ul><li>Ghi danh: năm 2013 (phiên họp 8.COM, ngày 5 tháng 12 năm 2013).</li><li>20 bài bản tổ và 72 bài cổ nhạc.</li><li>Truyền dạy bằng miệng, từ thầy sang trò.</li></ul></div>'+
+   '<div class="card"><h3>Dòng thời gian</h3><ol class="timeline">'+
+   '<li><b>Khoảng cuối thế kỷ XIX</b><br>Hình thành ở Nam Bộ theo nhiều tài liệu. '+badge('check')+'</li>'+
+   '<li><b>Thế kỷ XX</b><br>Chờ bổ sung các mốc phát triển từ tài liệu của cơ quan văn hóa. '+badge('demo')+'</li>'+
+   '<li><b>5 tháng 12 năm 2013</b><br>UNESCO ghi danh vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại. '+badge('ok')+'</li></ol></div>'+
+   '<div class="card"><h3>Hình minh họa</h3><div class="arttile">'+art('kim','Hình vẽ minh họa đàn kìm')+'</div><p class="src">Hình vẽ minh họa, cần thay bằng ảnh thật được phép sử dụng.</p></div>'+
+   '</div></div></div>';
+  return h;
+}
+
+function pInstruments(){
+  var h=pagehead('Thế giới nhạc cụ','Chọn một nhạc cụ để xem thẻ thông tin và mã QR của nhạc cụ đó.');
+  h+='<div class="wrap"><div class="grid">'+D.instruments.map(function(i){
+    return '<a class="card icard" href="#nc-'+i.id+'"><div class="arttile">'+art(i.id,'Hình vẽ minh họa '+i.ten)+'</div><h3>'+esc(i.ten)+'</h3><small>'+esc(i.loai)+(i.khac?' · '+esc(i.khac):'')+'</small>'+(i.unesco?'<span class="badge ok">Có trong hồ sơ UNESCO</span>':'<span class="badge check">Cần đối chiếu nguồn</span>')+'</a>'}).join('')+'</div>'+
+   '<p class="src" style="margin-top:20px">Hình vẽ minh họa. Mô tả cấu tạo, vai trò và âm thanh là mô tả sơ lược, cần đối chiếu với tài liệu của dự án.</p></div>';
+  return h;
+}
+
+function pInstrument(id){
+  var i=inst(id); if(!i)return pNotFound();
+  var url=baseUrl()+'#nc-'+id;
+  var h=pagehead(i.ten,i.loai+(i.khac?' · còn gọi là '+i.khac:''),'<a href="#nhac-cu">Thế giới nhạc cụ</a> › '+esc(i.ten));
+  h+='<div class="wrap" style="padding-bottom:24px"><div class="two"><div class="card"><div class="arttile" style="max-width:300px;margin:0 auto">'+art(id,'Hình vẽ minh họa '+i.ten)+'</div><p class="src">Hình vẽ minh họa, cần thay bằng ảnh thật được phép sử dụng.</p>'+
+   '<h3 style="margin-top:16px">Mã QR của trang này</h3><div class="qrbox">'+qrSvg(url)+'</div><p class="qrnote">Quét mã để mở thẻ nhạc cụ này. Mã trỏ tới địa chỉ hiện tại của website, nên hãy tạo lại mã nếu website đổi địa chỉ.</p></div>'+
+   '<div class="card"><p>'+(i.unesco?'<span class="badge ok">Có trong hồ sơ UNESCO</span>':'<span class="badge check">Không có trong danh sách UNESCO, cần đối chiếu nguồn</span>')+'</p><dl class="spec"><div><dt>Đặc điểm cấu tạo</dt><dd>'+esc(i.cautao)+'</dd></div><div><dt>Vai trò trong dàn nhạc</dt><dd>'+esc(i.vaitro)+'</dd></div><div><dt>Âm thanh đặc trưng</dt><dd>'+esc(i.amthanh)+'</dd></div></dl>'+
+   '<h3 style="margin-top:20px">Âm thanh minh họa</h3>'+mediaBlock({type:'audio',src:i.audio})+'</div></div></div>';
+  return h;
+}
+
+function pMelodies(){
+  var h=pagehead('Giai điệu tài tử','Bài bản, video và đoạn âm thanh. Mỗi mục ghi nguồn cung cấp và người biểu diễn khi đã xác định.');
+  h+='<div class="wrap"><div class="info" style="margin-bottom:20px"><b>Về bản quyền</b><br>Chỉ đưa vào các bản ghi âm, video được phép sử dụng. Video của UNESCO được liên kết ra trang gốc.</div><div class="grid">'+
+   D.melodies.map(function(m){return '<article class="card" style="display:grid;gap:10px;align-content:start"><div class="row2"><span class="badge type">'+(m.type==='video'?'Video':'Âm thanh')+'</span>'+badge(m.status)+'</div><h3 style="margin:0">'+esc(m.title)+'</h3><p style="margin:0">'+esc(m.desc)+'</p><p class="src" style="margin:0"><b>Nguồn:</b> '+esc(m.source)+'<br><b>Người biểu diễn:</b> '+esc(m.performer)+'</p>'+mediaBlock(m)+'</article>'}).join('')+'</div></div>';
+  return h;
+}
+
+function pArtists(){
+  var h=pagehead('Gặp gỡ nghệ nhân','Giới thiệu nghệ nhân và những người có đóng góp cho Đờn ca tài tử. Chỉ đăng thông tin đã xác minh.');
+  h+='<div class="wrap" style="padding-bottom:24px"><div class="two">'+D.artists.map(function(a){return '<article class="card"><div>'+badge(a.status)+'</div><h2 style="margin-top:10px">'+esc(a.name)+'</h2><p>'+esc(a.gist)+'</p><dl class="spec">'+a.fields.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl></article>'}).join('')+
+   '<aside class="info"><b>Trước khi đăng bài về một nghệ nhân</b><ul><li>Xin phép nghệ nhân (và người thân nếu cần) bằng văn bản.</li><li>Đọc lại họ tên, năm sinh, quá trình hoạt động cho nghệ nhân xác nhận.</li><li>Chỉ dùng ảnh, video do dự án thu thập hoặc được cho phép.</li><li>Ghi rõ ngày phỏng vấn và người thực hiện.</li></ul></aside></div></div>';
+  return h;
+}
+
+/* ---------- Học mà chơi ---------- */
+var Q=null, M=null;
+var MODES=[
+  ['kienthuc','Trắc nghiệm kiến thức','8 câu về di sản và nhạc cụ.'],
+  ['hinh','Nhận diện nhạc cụ qua hình','Nhìn hình vẽ, chọn đúng tên nhạc cụ.'],
+  ['am','Nghe và đoán nhạc cụ','Nghe âm thanh, chọn tên nhạc cụ. Cần có tệp âm thanh.'],
+  ['ghep','Ghép tên với hình','Nối tên nhạc cụ với hình tương ứng.'],
+  ['dungsai','Đúng hay sai?','6 nhận định ngắn, chọn Đúng hoặc Sai.'],
+  ['thachthuc','Thử thách tìm hiểu di sản','10 câu trộn từ mọi chủ đề.']
+];
+function bests(){return ls.get('dctt.best',{})}
+function pPlay(){
+  Q=null;M=null;
+  var b=bests();
+  var h=pagehead('Góc khám phá – Học mà chơi','Chọn một trò chơi. Mỗi câu có đáp án và lời giải thích, cuối cùng hiện điểm.');
+  h+='<div class="wrap" style="padding-bottom:24px"><div id="qz"><div class="modes">'+MODES.map(function(m){
+    return '<button class="card mode" type="button" data-act="startquiz" data-mode="'+m[0]+'"><h3>'+m[1]+'</h3><p>'+m[2]+'</p>'+(b[m[0]]!=null?'<span class="best">Điểm cao nhất: '+b[m[0]]+'%</span>':'')+'</button>'}).join('')+'</div></div></div>';
+  return h;
+}
+function mk(q,opts,a,why,svg){
+  var idx=opts.map(function(_,i){return i}),sh=shuffle(idx);
+  return {q:q,opts:sh.map(function(i){return opts[i]}),a:sh.indexOf(a),why:why,svg:svg||''};
+}
+function identItems(n){
+  var names=D.instruments.map(function(i){return i.ten});
+  return shuffle(D.instruments).slice(0,n).map(function(i){
+    var others=shuffle(names.filter(function(x){return x!==i.ten})).slice(0,3);
+    var it=mk('Đây là nhạc cụ nào?',[i.ten].concat(others),0,i.ten+': '+i.loai+'. '+i.cautao,art(i.id,'Hình vẽ một nhạc cụ'));
+    return it;
+  });
+}
+function tfItems(n){return shuffle(D.quiz.tf).slice(0,n).map(function(t){return {q:t.q,opts:['Đúng','Sai'],a:t.a?0:1,why:t.why,svg:''}})}
+function mcqItems(n){return shuffle(D.quiz.mcq).slice(0,n).map(function(t){return mk(t.q,t.o,t.a,t.why)})}
+function startQuiz(mode){
+  var el=$('#qz');
+  if(mode==='ghep'){
+    var ids=shuffle(D.instruments).slice(0,5).map(function(i){return i.id});
+    M={ids:ids,tiles:shuffle(ids),sel:null,done:{},wrong:0,over:false};renderMatch();return;
+  }
+  var items=[];
+  if(mode==='kienthuc')items=mcqItems(8);
+  else if(mode==='hinh')items=identItems(6);
+  else if(mode==='dungsai')items=tfItems(6);
+  else if(mode==='thachthuc')items=shuffle(mcqItems(5).concat(tfItems(2),identItems(3)));
+  else if(mode==='am'){
+    var withAudio=D.instruments.filter(function(i){return i.audio});
+    if(!withAudio.length){
+      el.innerHTML='<div class="qwrap card"><h2>Nghe và đoán nhạc cụ</h2><p>Trò chơi này cần âm thanh thật của từng nhạc cụ, và dự án chưa có tệp nào được phép sử dụng. Website không tự tạo âm thanh giả thay cho tiếng đàn thật.</p><p>Khi đã có tệp, điền đường dẫn tệp vào trường <b>audio</b> của nhạc cụ trong dữ liệu, trò chơi sẽ tự mở.</p><button class="btn" type="button" data-act="quizmenu">Chọn trò chơi khác</button></div>';
+      return;
+    }
+    var names=D.instruments.map(function(i){return i.ten});
+    items=shuffle(withAudio).slice(0,6).map(function(i){var it=mk('Nghe đoạn âm thanh và chọn tên nhạc cụ.',[i.ten].concat(shuffle(names.filter(function(x){return x!==i.ten})).slice(0,3)),0,i.ten+': '+i.amthanh);it.audio=i.audio;return it});
+  }
+  Q={mode:mode,items:items,i:0,score:0,picked:null,review:[]};
+  renderQuiz();
+}
+function renderQuiz(){
+  var el=$('#qz'),it=Q.items[Q.i],n=Q.items.length;
+  var h='<div class="qwrap card"><div class="qhead"><span>Câu '+(Q.i+1)+'/'+n+'</span><span>Điểm: '+Q.score+'</span></div><progress max="'+n+'" value="'+Q.i+'" aria-label="Tiến độ"></progress><h2 style="font-size:1.3rem">'+esc(it.q)+'</h2>';
+  if(it.svg)h+='<div class="qpic arttile">'+it.svg+'</div>';
+  if(it.audio)h+='<audio controls src="'+esc(it.audio)+'" style="width:100%"></audio>';
+  h+='<div class="opts">'+it.opts.map(function(o,k){
+    var c='opt';if(Q.picked!=null){if(k===it.a)c+=' right';else if(k===Q.picked)c+=' wrong'}
+    return '<button type="button" class="'+c+'" data-act="answer" data-k="'+k+'"'+(Q.picked!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>';
+  if(Q.picked!=null){
+    var ok=Q.picked===it.a;
+    h+='<div class="feed '+(ok?'right':'wrong')+'" role="status"><b>'+(ok?'Chính xác!':'Chưa đúng.')+'</b> '+(ok?'':'Đáp án đúng: '+esc(it.opts[it.a])+'. ')+esc(it.why)+'</div><button class="btn" type="button" data-act="next">'+(Q.i+1<n?'Câu tiếp theo':'Xem kết quả')+'</button>';
+  }
+  el.innerHTML=h+'</div>';
+}
+function finish(score,total,mode,review){
+  var pct=Math.round(score/total*100), b=bests();
+  if(b[mode]==null||pct>b[mode]){b[mode]=pct;ls.set('dctt.best',b)}
+  var msg=pct===100?'Xuất sắc! Bạn trả lời đúng tất cả.':pct>=70?'Rất tốt! Bạn nắm khá vững kiến thức.':pct>=40?'Khá ổn. Hãy xem lại phần giải thích rồi chơi lại nhé.':'Đừng lo, hãy đọc thêm ở trang Di sản và Nhạc cụ rồi thử lại.';
+  $('#qz').innerHTML='<div class="qwrap card"><p class="eyebrow">Kết quả</p><p class="score">'+score+'/'+total+'</p><p><b>'+pct+'%</b>. '+msg+'</p>'+
+   (review.length?'<h3>Các câu cần xem lại</h3><ul class="review">'+review.map(function(r){return '<li><b>'+esc(r.q)+'</b><br>Đáp án đúng: '+esc(r.right)+'. '+esc(r.why)+'</li>'}).join('')+'</ul>':'')+
+   '<div class="row2"><button class="btn" type="button" data-act="startquiz" data-mode="'+mode+'">Chơi lại</button><button class="btn ghost" type="button" data-act="quizmenu">Chọn trò chơi khác</button></div></div>';
+  $('#qz').scrollIntoView({block:'start'});
+}
+function renderMatch(){
+  var el=$('#qz'),total=M.ids.length,doneN=Object.keys(M.done).length;
+  var h='<div class="qwrap card" style="max-width:860px"><div class="qhead"><span>Đã ghép: '+doneN+'/'+total+'</span><span>Số lần ghép sai: '+M.wrong+'</span></div><progress max="'+total+'" value="'+doneN+'" aria-label="Tiến độ"></progress><h2 style="font-size:1.3rem">Chọn một tên, rồi chọn hình tương ứng</h2><div class="match"><div class="names">'+
+   M.ids.map(function(id){var c='opt'+(M.done[id]?' done':'')+(M.sel===id?' sel':'');return '<button type="button" class="'+c+'" data-act="mname" data-id="'+id+'"'+(M.done[id]?' disabled':'')+'>'+esc(inst(id).ten)+'</button>'}).join('')+
+   '</div><div class="tiles">'+M.tiles.map(function(id,k){return '<button type="button" class="tile'+(M.done[id]?' done':'')+'" data-act="mtile" data-id="'+id+'" aria-label="Hình '+(k+1)+'"'+(M.done[id]?' disabled':'')+'>'+art(id,'Hình vẽ nhạc cụ số '+(k+1))+'</button>'}).join('')+'</div></div>'+
+   '<div id="mfeed" class="feed" role="status" hidden></div></div>';
+  el.innerHTML=h;
+}
+function matchPick(tileId){
+  if(!M.sel){var f=$('#mfeed');f.hidden=false;f.className='feed wrong';f.textContent='Hãy chọn một tên nhạc cụ trước.';return}
+  var f=$('#mfeed');
+  if(M.sel===tileId){
+    M.done[tileId]=true;var i=inst(tileId);M.sel=null;
+    if(Object.keys(M.done).length===M.ids.length){
+      var s=Math.max(0,M.ids.length-M.wrong);finish(s,M.ids.length,'ghep',[]);return;
+    }
+    renderMatch();f=$('#mfeed');f.hidden=false;f.className='feed right';f.textContent='Chính xác! '+i.ten+': '+i.loai+'.';
+  }else{
+    M.wrong++;var name=inst(M.sel).ten;var keep=M.sel;
+    renderMatch();f=$('#mfeed');f.hidden=false;f.className='feed wrong';f.textContent='Chưa đúng. Hình đó không phải '+name+'. Thử lại nhé.';
+    M.sel=keep;renderMatch();f=$('#mfeed');f.hidden=false;f.className='feed wrong';f.textContent='Chưa đúng. Hình đó không phải '+name+'. Thử lại nhé.';
+  }
+}
+
+/* ---------- Câu lạc bộ ---------- */
+function pClub(){
+  var c=D.club;
+  var h=pagehead('Câu lạc bộ Đờn ca tài tử','Hoạt động của câu lạc bộ trong trường học và cách đăng ký tham gia.');
+  h+='<div class="wrap" style="padding-bottom:24px"><div class="two"><div style="display:grid;gap:20px;align-content:start">'+
+   '<div class="card"><div>'+badge('demo')+'</div><h3 style="margin-top:10px">Mục đích thành lập</h3><p>'+esc(c.purpose)+'</p><h3>Nội dung sinh hoạt</h3><ul>'+c.content.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="card"><h3>Lịch hoạt động</h3><div class="tbl"><table><tbody>'+c.schedule.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table></div></div>'+
+   '<div class="card"><h3>Hình ảnh, sản phẩm và cảm nhận của thành viên</h3><p>Chưa có nội dung. Ảnh, video và bài viết của học sinh chỉ đăng sau khi giáo viên duyệt và có sự đồng ý của người xuất hiện trong ảnh hoặc video.</p></div></div>'+
+   '<div class="card"><h3>Đăng ký tham gia</h3><p>Biểu mẫu chỉ hỏi thông tin cần thiết. Website không gửi biểu mẫu đi đâu cả: bạn tạo nội dung đăng ký rồi gửi cho giáo viên phụ trách, nhà trường là nơi lưu và quản lý.</p>'+
+   '<form data-form="club" novalidate><div class="f"><label for="cn">Họ và tên</label><input id="cn" type="text" autocomplete="name" required></div><div class="f"><label for="cc">Lớp</label><input id="cc" type="text" placeholder="Ví dụ: 8A2" required></div><div class="f"><label for="ci">Em quan tâm đến</label><select id="ci"><option>Đàn kìm</option><option>Đàn tranh</option><option>Đàn cò</option><option>Đàn bầu</option><option>Guitar phím lõm</option><option>Ca</option><option>Chưa biết, muốn tìm hiểu thêm</option></select></div>'+
+   '<div class="f check"><input id="cp" type="checkbox"><label for="cp">Phụ huynh hoặc người giám hộ đã đồng ý cho em đăng ký</label></div><button class="btn" type="submit">Tạo nội dung đăng ký</button></form><div id="clubout"></div></div></div></div>';
+  return h;
+}
+
+/* ---------- Kho tư liệu ---------- */
+var TYPES=['Tài liệu PDF','Hình ảnh','Video','Bản ghi âm','Bài viết nghiên cứu','Tư liệu học sinh','Liên kết tham khảo'];
+var TOPICS=['Di sản','Nhạc cụ','Giai điệu','Nghệ nhân','Câu lạc bộ'];
+function libList(){
+  var qs=norm(state.libQ).split(/\s+/).filter(Boolean);
+  return allResources().filter(function(r){
+    if(r.status==='pending')return false;
+    if(state.libType&&r.type!==state.libType)return false;
+    if(state.libTopic&&r.topic!==state.libTopic)return false;
+    var blob=norm([r.title,r.desc,r.source,r.type,r.topic].join(' '));
+    return qs.every(function(w){return blob.indexOf(w)>-1});
+  });
+}
+function libCards(list){
+  if(!list.length)return '<div class="card"><p style="margin:0">Không tìm thấy tư liệu phù hợp. Thử bỏ bớt bộ lọc hoặc dùng từ khóa khác.</p></div>';
+  return list.map(function(r){
+    var link=r.link||'';
+    return '<article class="card"><div class="row2"><span class="badge type">'+esc(r.type)+'</span><span class="badge type">'+esc(r.topic)+'</span>'+badge(r.status||'check')+'</div><h3>'+esc(r.title)+'</h3><p style="margin:0">'+esc(r.desc)+'</p><p class="src" style="margin:0"><b>Nguồn:</b> '+esc(r.source)+'</p><div class="row2">'+
+     (link?'<a class="btn sm" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở tư liệu</a>':'')+
+     '<button class="btn ghost sm" type="button" data-act="qr" data-url="'+esc(link||baseUrl()+'#kho-tu-lieu')+'">Mã QR</button></div><div class="qrwrap"></div></article>'}).join('');
+}
+function pLibrary(){
+  var h=pagehead('Kho tư liệu và đóng góp','Tìm tư liệu theo từ khóa, lọc theo chủ đề và loại. Tư liệu do học sinh gửi chỉ hiện sau khi ban quản lý duyệt.');
+  h+='<div class="wrap" style="padding-bottom:24px"><form class="card filters" data-form="lib" onsubmit="return false" role="search"><div class="f" style="margin:0"><label for="lq">Từ khóa</label><input id="lq" type="search" value="'+esc(state.libQ)+'" autocomplete="off"></div>'+
+   '<div class="f" style="margin:0"><label for="lt">Loại tư liệu</label><select id="lt"><option value="">Tất cả</option>'+TYPES.map(function(t){return '<option'+(state.libType===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div>'+
+   '<div class="f" style="margin:0"><label for="lp">Chủ đề</label><select id="lp"><option value="">Tất cả</option>'+TOPICS.map(function(t){return '<option'+(state.libTopic===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div></form>'+
+   '<p id="libcount" style="margin:16px 0 8px" role="status"></p><div id="liblist" class="res grid"></div>'+
+   '<section class="card" style="margin-top:32px"><h2>Đề xuất tài liệu hoặc gửi sản phẩm</h2><p>Nội dung bạn gửi <b>chưa được công khai</b>. Website lưu bản nháp trong trình duyệt này để giáo viên xem ở khu quản lý, hoặc bạn sao chép nội dung gửi trực tiếp cho giáo viên phụ trách.</p>'+
+   '<form data-form="propose" novalidate><div class="two"><div class="f"><label for="pn">Họ tên và lớp</label><input id="pn" type="text" required></div><div class="f"><label for="pt">Loại</label><select id="pt">'+TYPES.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></div></div>'+
+   '<div class="two"><div class="f"><label for="pp">Chủ đề</label><select id="pp">'+TOPICS.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></div><div class="f"><label for="ptt">Tên tài liệu hoặc sản phẩm</label><input id="ptt" type="text" required></div></div>'+
+   '<div class="f"><label for="pd">Mô tả ngắn</label><textarea id="pd" required></textarea></div><div class="f"><label for="ps">Nguồn và bản quyền</label><input id="ps" type="text" placeholder="Ví dụ: do em tự thực hiện, hoặc tên sách, tác giả, năm xuất bản" required></div><div class="f"><label for="pl">Đường dẫn (nếu có)</label><input id="pl" type="text" placeholder="https://"></div>'+
+   '<div class="f check"><input id="pc" type="checkbox"><label for="pc">Em xác nhận có quyền chia sẻ tư liệu này và những người xuất hiện trong đó đã đồng ý</label></div><button class="btn" type="submit">Tạo đề xuất</button></form><div id="propout"></div></section></div>';
+  return h;
+}
+function refreshLib(){
+  var l=libList(),c=$('#libcount'),el=$('#liblist');
+  if(!el)return;
+  c.textContent='Tìm thấy '+l.length+' tư liệu.';
+  el.innerHTML=libCards(l);
+}
+
+/* ---------- Tìm kiếm toàn trang ---------- */
+function index(){
+  var out=[];
+  D.articles.forEach(function(a){out.push({t:a.title,x:a.text.join(' '),k:'Di sản',h:'#di-san',b:a.badge})});
+  D.instruments.forEach(function(i){out.push({t:i.ten,x:[i.khac,i.loai,i.cautao,i.vaitro,i.amthanh].join(' '),k:'Nhạc cụ',h:'#nc-'+i.id,b:i.unesco?'ok':'check'})});
+  D.melodies.forEach(function(m){out.push({t:m.title,x:m.desc+' '+m.source,k:'Giai điệu',h:'#giai-dieu',b:m.status})});
+  D.artists.forEach(function(a){out.push({t:a.name,x:a.gist,k:'Nghệ nhân',h:'#nghe-nhan',b:a.status})});
+  allResources().forEach(function(r){if(r.status!=='pending')out.push({t:r.title,x:r.desc+' '+r.source+' '+r.type,k:'Kho tư liệu',h:'#kho-tu-lieu',b:r.status||'check'})});
+  out.push({t:'Câu lạc bộ Đờn ca tài tử',x:D.club.purpose+' '+D.club.content.join(' '),k:'Câu lạc bộ',h:'#cau-lac-bo',b:'demo'});
+  out.push({t:'Học mà chơi',x:'trắc nghiệm đúng sai ghép nhạc cụ thử thách di sản',k:'Trò chơi',h:'#hoc-choi',b:'ok'});
+  return out;
+}
+function searchResults(q){
+  var ws=norm(q).split(/\s+/).filter(Boolean);
+  if(!ws.length)return '<p>Nhập từ khóa để tìm trong toàn bộ website.</p>';
+  var hits=index().filter(function(it){var b=norm(it.t+' '+it.x);return ws.every(function(w){return b.indexOf(w)>-1})});
+  if(!hits.length)return '<div class="card"><p style="margin:0">Không có kết quả cho “'+esc(q)+'”. Thử từ ngắn hơn, ví dụ “đàn”, “UNESCO” hoặc “bài bản”.</p></div>';
+  return '<p role="status">Có '+hits.length+' kết quả cho “'+esc(q)+'”.</p><div class="res">'+hits.map(function(it){return '<article class="card"><div class="row2"><span class="badge type">'+esc(it.k)+'</span>'+badge(it.b)+'</div><h3><a class="t" href="'+esc(it.h)+'">'+esc(it.t)+'</a></h3><p style="margin:0">'+esc(it.x.length>170?it.x.slice(0,170)+'…':it.x)+'</p></article>'}).join('')+'</div>';
+}
+function pSearch(){
+  var h=pagehead('Tìm kiếm','Tìm trong bài viết, nhạc cụ, giai điệu, nghệ nhân và kho tư liệu. Không cần gõ dấu cũng tìm được.');
+  h+='<div class="wrap" style="padding-bottom:24px"><form class="searchbox" style="max-width:640px" data-form="search" role="search"><label for="sq" style="position:absolute;left:-999px">Từ khóa</label><input id="sq" type="search" value="'+esc(state.q)+'" autocomplete="off" placeholder="Nhập từ khóa"><button class="btn" type="submit">Tìm</button></form><div id="sres" style="margin-top:24px">'+searchResults(state.q)+'</div></div>';
+  return h;
+}
+
+/* ---------- Khu quản lý ---------- */
+function pAdmin(){
+  var e=extra(),queue=ls.get('dctt.queue',[]);
+  var h=pagehead('Khu quản lý nội dung','Dành cho giáo viên và ban quản trị website. Mọi thay đổi ở đây được lưu trong trình duyệt này.');
+  h+='<div class="wrap" style="padding-bottom:24px;display:grid;gap:20px">'+
+   '<div class="info"><b>Cách cập nhật nội dung chính thức</b><ul><li>Nội dung gốc nằm trong khối dữ liệu JSON ở đầu tệp HTML (thẻ script có id “data”). Sửa chữ trong đó là đủ để đổi bài viết, nhạc cụ, giai điệu.</li><li>Tệp âm thanh, video, ảnh: đặt cạnh tệp HTML rồi ghi tên tệp vào trường src hoặc audio.</li><li>Khu này chưa có đăng nhập. Muốn chỉ giáo viên được vào, hãy đăng website lên nền tảng có phân quyền (ví dụ Google Sites, GitHub Pages kèm tài khoản giáo viên).</li></ul></div>'+
+   '<section class="card"><h2>Đề xuất đang chờ duyệt ('+queue.length+')</h2>'+(queue.length?'<div class="res">'+queue.map(function(r,k){return '<article class="card"><div class="row2"><span class="badge type">'+esc(r.type)+'</span><span class="badge type">'+esc(r.topic)+'</span></div><h3>'+esc(r.title)+'</h3><p style="margin:0">'+esc(r.desc)+'</p><p class="src" style="margin:0"><b>Người gửi:</b> '+esc(r.by)+'<br><b>Nguồn:</b> '+esc(r.source)+'</p><div class="row2"><button class="btn sm" type="button" data-act="approve" data-k="'+k+'">Duyệt và đăng</button><button class="btn ghost sm" type="button" data-act="reject" data-k="'+k+'">Xóa</button></div></article>'}).join('')+'</div>':'<p>Chưa có đề xuất nào trong trình duyệt này.</p>')+'</section>'+
+   '<section class="card"><h2>Thêm tư liệu vào kho</h2><form data-form="addres" novalidate><div class="two"><div class="f"><label for="at">Tên tư liệu</label><input id="at" type="text" required></div><div class="f"><label for="as">Nguồn</label><input id="as" type="text" required></div></div><div class="two"><div class="f"><label for="aty">Loại</label><select id="aty">'+TYPES.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></div><div class="f"><label for="ato">Chủ đề</label><select id="ato">'+TOPICS.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></div></div><div class="f"><label for="ad">Mô tả</label><textarea id="ad" required></textarea></div><div class="f"><label for="al">Đường dẫn (nếu có)</label><input id="al" type="text" placeholder="https://"></div><button class="btn" type="submit">Thêm vào kho</button></form>'+
+   (e.resources.length?'<h3 style="margin-top:20px">Đã thêm ('+e.resources.length+')</h3><ul>'+e.resources.map(function(r,k){return '<li>'+esc(r.title)+' <button class="btn ghost sm" type="button" data-act="delres" data-k="'+k+'">Xóa</button></li>'}).join('')+'</ul>':'')+'</section>'+
+   '<section class="card"><h2>Sao lưu và chuyển dữ liệu</h2><p>Xuất dữ liệu đã thêm để lưu lại hoặc chuyển sang máy khác.</p><div class="row2"><button class="btn" type="button" data-act="export">Sao chép dữ liệu</button></div><div class="f" style="margin-top:14px"><label for="imp">Dán dữ liệu để nhập</label><textarea id="imp"></textarea></div><button class="btn ghost" type="button" data-act="import">Nhập dữ liệu</button></section>'+
+   '<section class="card"><h2>Bộ mã QR nhạc cụ</h2><p>Chụp màn hình các mã này để dán ở phòng truyền thống hoặc làm poster.</p><div class="grid">'+D.instruments.map(function(i){return '<div style="text-align:center"><div class="qrbox" style="margin:0 auto">'+qrSvg(baseUrl()+'#nc-'+i.id)+'</div><p style="margin:6px auto 0"><b>'+esc(i.ten)+'</b></p></div>'}).join('')+'</div></section></div>';
+  return h;
+}
+function pNotFound(){return pagehead('Không tìm thấy trang','Địa chỉ này không có trong website.')+'<div class="wrap"><a class="btn" href="#trang-chu">Về trang chủ</a></div>'}
+
+/* ---------- chân trang ---------- */
+function renderFoot(){
+  $('#foot').innerHTML='<div class="wrap"><div><h3>Không gian Đờn ca tài tử Nam Bộ</h3><p>Lưu giữ giá trị – Kết nối thế hệ trẻ.</p><p>Sản phẩm của dự án nghiên cứu khoa học kỹ thuật học sinh THCS.<br>Trường: [cần bổ sung] · Giáo viên hướng dẫn: [cần bổ sung] · Nhóm tác giả: [cần bổ sung]</p></div>'+
+   '<div><h3>Nguồn tư liệu</h3><ul><li><a href="https://ich.unesco.org/en/RL/art-of-don-ca-tai-tu-music-and-song-in-south-viet-nam-00733" target="_blank" rel="noopener noreferrer">UNESCO – hồ sơ Đờn ca tài tử</a></li><li><a href="https://ich.unesco.org/en/decisions/8.COM/8.31" target="_blank" rel="noopener noreferrer">UNESCO – quyết định 8.COM 8.31</a></li><li>Tư liệu phỏng vấn của dự án (khi có sự đồng ý)</li></ul></div>'+
+   '<div><h3>Liên kết</h3><ul>'+NAV.map(function(n){return '<li><a href="#'+n[0]+'">'+n[1]+'</a></li>'}).join('')+'<li><a href="#quan-ly">Khu quản lý</a></li></ul></div></div>';
+}
+
+/* ---------- định tuyến ---------- */
+var ROUTES={'trang-chu':pHome,'di-san':pHeritage,'nhac-cu':pInstruments,'giai-dieu':pMelodies,'nghe-nhan':pArtists,'hoc-choi':pPlay,'cau-lac-bo':pClub,'kho-tu-lieu':pLibrary,'tim-kiem':pSearch,'quan-ly':pAdmin};
+var TITLES={'trang-chu':'Không gian Đờn ca tài tử Nam Bộ','di-san':'Tìm hiểu di sản','nhac-cu':'Thế giới nhạc cụ','giai-dieu':'Giai điệu tài tử','nghe-nhan':'Gặp gỡ nghệ nhân','hoc-choi':'Học mà chơi','cau-lac-bo':'Câu lạc bộ','kho-tu-lieu':'Kho tư liệu','tim-kiem':'Tìm kiếm','quan-ly':'Khu quản lý'};
+function route(){
+  var r=(location.hash||'').replace(/^#/,'')||'trang-chu';
+  var html,key=r;
+  if(r.indexOf('nc-')===0){html=pInstrument(r.slice(3));key='nhac-cu'}
+  else if(ROUTES[r]){html=ROUTES[r]()}
+  else{html=pNotFound();key=''}
+  $('#app').innerHTML=html;
+  $$('#navlist a').forEach(function(a){if(a.getAttribute('data-r')===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var nav=$('#nav');nav.classList.remove('open');$('#menubtn').setAttribute('aria-expanded','false');
+  var inst2=r.indexOf('nc-')===0?inst(r.slice(3)):null;
+  document.title=(inst2?inst2.ten:(TITLES[r]||'Không tìm thấy'))+(r==='trang-chu'?'':' – Không gian Đờn ca tài tử');
+  if(r==='kho-tu-lieu')refreshLib();
+  window.scrollTo(0,0);
+}
+
+/* ---------- sự kiện ---------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-act],[data-skip]');if(!t)return;
+  if(t.hasAttribute('data-skip')){ev.preventDefault();$('#noidung').focus();return}
+  var a=t.getAttribute('data-act');
+  if(a==='share'){copyText(location.href,'Đã sao chép đường dẫn trang này.')}
+  else if(a==='startquiz'){startQuiz(t.getAttribute('data-mode'))}
+  else if(a==='quizmenu'){route()}
+  else if(a==='answer'){
+    if(Q.picked!=null)return;var k=+t.getAttribute('data-k'),it=Q.items[Q.i];Q.picked=k;
+    if(k===it.a)Q.score++;else Q.review.push({q:it.q,right:it.opts[it.a],why:it.why});
+    renderQuiz();var f=$('#qz .feed');if(f)f.scrollIntoView({block:'nearest'});
+  }
+  else if(a==='next'){
+    if(Q.i+1<Q.items.length){Q.i++;Q.picked=null;renderQuiz();$('#qz').scrollIntoView({block:'start'})}
+    else finish(Q.score,Q.items.length,Q.mode,Q.review);
+  }
+  else if(a==='mname'){M.sel=t.getAttribute('data-id');renderMatch();var f2=$('#mfeed');f2.hidden=false;f2.className='feed';f2.style.background='var(--brass-soft)';f2.textContent='Đã chọn '+inst(M.sel).ten+'. Bây giờ chọn hình tương ứng.'}
+  else if(a==='mtile'){matchPick(t.getAttribute('data-id'))}
+  else if(a==='qr'){
+    var box=t.closest('article').querySelector('.qrwrap');
+    if(box.innerHTML){box.innerHTML='';return}
+    var s=qrSvg(t.getAttribute('data-url'));
+    box.innerHTML=s?'<div class="qrbox" style="margin-top:10px">'+s+'</div><p class="qrnote">Quét để mở tư liệu.</p>':'<p class="qrnote">Không tạo được mã QR lúc này.</p>';
+  }
+  else if(a==='approve'){
+    var q=ls.get('dctt.queue',[]),k2=+t.getAttribute('data-k'),r=q[k2];if(!r)return;
+    var e=extra();e.resources.push({id:'x'+Date.now(),title:r.title,type:r.type,topic:r.topic,desc:r.desc,source:r.source+' (do '+r.by+' gửi)',link:r.link,status:'check'});
+    q.splice(k2,1);ls.set('dctt.extra',e);ls.set('dctt.queue',q);toast('Đã đăng vào kho tư liệu.');route();
+  }
+  else if(a==='reject'){var q2=ls.get('dctt.queue',[]);q2.splice(+t.getAttribute('data-k'),1);ls.set('dctt.queue',q2);route()}
+  else if(a==='delres'){var e2=extra();e2.resources.splice(+t.getAttribute('data-k'),1);ls.set('dctt.extra',e2);route()}
+  else if(a==='export'){copyText(JSON.stringify(extra()),'Đã sao chép dữ liệu. Hãy dán vào một tệp văn bản để lưu.')}
+  else if(a==='import'){
+    try{var v=JSON.parse($('#imp').value);if(!v||!Array.isArray(v.resources))throw 0;ls.set('dctt.extra',{resources:v.resources.filter(function(r){return r&&r.title})});toast('Đã nhập dữ liệu.');route()}
+    catch(err){toast('Dữ liệu không hợp lệ.')}
+  }
+});
+document.addEventListener('change',function(ev){
+  var t=ev.target;
+  if(t.matches('[data-act="localfile"]')){
+    var f=t.files&&t.files[0];if(!f)return;
+    var holder=t.closest('.media').querySelector('.localplayer');
+    var url=URL.createObjectURL(f);
+    holder.innerHTML=(t.getAttribute('data-kind')==='video'?'<video controls src="'+url+'"></video>':'<audio controls src="'+url+'"></audio>')+'<p class="qrnote">Tệp chỉ phát trên máy của bạn, không được tải lên website.</p>';
+  }
+  if(t.id==='lt'||t.id==='lp'){state.libType=$('#lt').value;state.libTopic=$('#lp').value;refreshLib()}
+});
+document.addEventListener('input',function(ev){
+  if(ev.target.id==='lq'){state.libQ=ev.target.value;refreshLib()}
+  if(ev.target.id==='sq'){state.q=ev.target.value;$('#sres').innerHTML=searchResults(state.q)}
+});
+document.addEventListener('submit',function(ev){
+  var f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();
+  var k=f.getAttribute('data-form');
+  function v(id){return ($('#'+id).value||'').trim()}
+  if(k==='hero-search'){state.q=v('hq');location.hash='#tim-kiem'}
+  else if(k==='search'){state.q=v('sq');$('#sres').innerHTML=searchResults(state.q)}
+  else if(k==='club'){
+    var out=$('#clubout');
+    if(!v('cn')||!v('cc')){out.innerHTML='<p class="feed wrong" role="alert">Hãy nhập họ tên và lớp.</p>';return}
+    if(!$('#cp').checked){out.innerHTML='<p class="feed wrong" role="alert">Cần có sự đồng ý của phụ huynh hoặc người giám hộ.</p>';return}
+    var txt='ĐĂNG KÝ CÂU LẠC BỘ ĐỜN CA TÀI TỬ\nHọ và tên: '+v('cn')+'\nLớp: '+v('cc')+'\nQuan tâm đến: '+$('#ci').value+'\nPhụ huynh đồng ý: có';
+    out.innerHTML='<div class="out" id="cto">'+esc(txt)+'</div><div class="row2" style="margin-top:10px"><button class="btn sm" type="button" id="cbtn">Sao chép nội dung</button></div><p class="qrnote">Gửi nội dung này cho giáo viên phụ trách câu lạc bộ.</p>';
+    $('#cbtn').addEventListener('click',function(){copyText(txt,'Đã sao chép nội dung đăng ký.')});
+  }
+  else if(k==='propose'){
+    var o=$('#propout');
+    if(!v('pn')||!v('ptt')||!v('pd')||!v('ps')){o.innerHTML='<p class="feed wrong" role="alert">Hãy điền đủ họ tên, tên tài liệu, mô tả và nguồn.</p>';return}
+    if(!$('#pc').checked){o.innerHTML='<p class="feed wrong" role="alert">Cần xác nhận quyền chia sẻ và sự đồng ý của người xuất hiện trong tư liệu.</p>';return}
+    var link=v('pl');if(link&&!/^https?:\/\//i.test(link)){o.innerHTML='<p class="feed wrong" role="alert">Đường dẫn cần bắt đầu bằng http:// hoặc https://.</p>';return}
+    var rec={by:v('pn'),type:$('#pt').value,topic:$('#pp').value,title:v('ptt'),desc:v('pd'),source:v('ps'),link:link};
+    var q3=ls.get('dctt.queue',[]);q3.push(rec);var saved=ls.set('dctt.queue',q3);
+    var msg='ĐỀ XUẤT TƯ LIỆU\nNgười gửi: '+rec.by+'\nLoại: '+rec.type+'\nChủ đề: '+rec.topic+'\nTên: '+rec.title+'\nMô tả: '+rec.desc+'\nNguồn và bản quyền: '+rec.source+'\nĐường dẫn: '+(rec.link||'không có');
+    o.innerHTML='<p class="feed right" role="status">Đã tạo đề xuất. Tư liệu <b>chưa được công khai</b>, chờ ban quản lý duyệt.'+(saved?'':' (Trình duyệt không cho lưu bản nháp, hãy gửi bằng cách sao chép bên dưới.)')+'</p><div class="out">'+esc(msg)+'</div><div class="row2" style="margin-top:10px"><button class="btn sm" type="button" id="pbtn">Sao chép để gửi giáo viên</button></div>';
+    $('#pbtn').addEventListener('click',function(){copyText(msg,'Đã sao chép đề xuất.')});
+    f.reset();
+  }
+  else if(k==='addres'){
+    if(!v('at')||!v('as')||!v('ad')){toast('Hãy điền tên, nguồn và mô tả.');return}
+    var l2=v('al');if(l2&&!/^https?:\/\//i.test(l2)){toast('Đường dẫn cần bắt đầu bằng http:// hoặc https://');return}
+    var e3=extra();e3.resources.push({id:'x'+Date.now(),title:v('at'),type:$('#aty').value,topic:$('#ato').value,desc:v('ad'),source:v('as'),link:l2,status:'check'});
+    ls.set('dctt.extra',e3);toast('Đã thêm vào kho tư liệu.');route();
+  }
+});
+$('#menubtn').addEventListener('click',function(){var n=$('#nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false')});
+$('#navlist').innerHTML=NAV.map(function(n){return '<li><a href="#'+n[0]+'" data-r="'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+renderFoot();
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
